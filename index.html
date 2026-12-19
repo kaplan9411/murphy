@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חוקי מרפי לילדים</title>
+<meta name="claude:search" content="ספר-משחק אינטראקטיבי בעברית לילדים בגילאי 8–10 בסגנון חוקי מרפי, שמלמד כישורי חיים. הילד קורא חוק מרפי מצחיק, בוחר איך להגיב למצב, מקבל משוב ומוסר השכל, ואוסף קלפי כישורים לאלבום ולתעודה. עיצוב צבעוני ומשחקי עם ינשוף מנחה.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="חוקי מרפי">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3d1,#151a3d);--card:light-dark(#ffffff,#232a5c);--ink:light-dark(#1e2554,#f4f1ff);--soft:light-dark(#5a608a,#b9bde3);--sun:#ffcf3f;--coral:#ff5d5d;--good:#1fbf7a;--meh:#ff9f1c;--line:light-dark(#1e2554,#0b0f26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{font-family:'Secular One',Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus{outline:none}button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:18px;background:var(--sun);color:#1e2554;font-weight:800;font-size:19px;border:3px solid var(--line);box-shadow:0 5px 0 var(--line);transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.alt{background:var(--card);color:var(--ink)}.btn.go{background:var(--good);color:#fff}
+.box{background:var(--card);border:3px solid var(--line);border-radius:24px;box-shadow:0 6px 0 var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:600px;margin:0 auto;padding:12px 14px 28px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top .who{flex:1;font-weight:700;display:flex;align-items:center;gap:8px;font-size:17px}
+.pill{background:var(--card);border:3px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:800;white-space:nowrap}
+.ib{width:46px;height:46px;border-radius:14px;background:var(--card);border:3px solid var(--line);font-size:22px;display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
+.hero{text-align:center;padding:6px 0 4px}
+.hero h1{font-size:clamp(36px,10vw,52px);color:var(--ink)}
+.hero h1 span{display:block;font-size:.5em;margin-top:6px;color:var(--soft);font-family:Rubik;font-weight:700}
+.owl{width:min(200px,48vw);display:block;margin:4px auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.bubble{position:relative;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 16px;font-weight:500;margin:6px 0 14px}
+.bubble::after{content:'';position:absolute;top:-14px;right:50%;border:12px solid transparent;border-bottom-color:var(--line);border-top:0}
+input[type=text],textarea{width:100%;font:inherit;font-size:19px;padding:12px 16px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.avs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.avs button{font-size:30px;aspect-ratio:1;border-radius:16px;border:3px solid transparent;background:var(--card)}
+.avs button.on{border-color:var(--line);background:var(--sun);transform:scale(1.08)}
+.players{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.players button{background:var(--card);border:3px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:700;min-height:46px}
+.lbl{font-weight:700;margin:14px 0 6px}
+.center{text-align:center}
+</style>
+<div id="app"><div class="hero"><h1>חוקי מרפי לילדים<span>טוען…</span></h1></div></div>
+
+<style>
+.chap{margin:14px 0;padding:14px;position:relative;overflow:hidden}
+.chap h2{font-size:26px;display:flex;align-items:center;gap:10px}
+.chap h2 i{font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:26px;border:3px solid var(--line)}
+.chap .sub{color:var(--soft);font-size:15px;margin:2px 0 10px}
+.laws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lb{border:3px solid var(--line);border-radius:16px;padding:8px 4px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:15px;background:var(--bg)}
+.lb b{font-size:26px;line-height:1}
+.lb small{font-size:12px;letter-spacing:-1px}
+.lb.next{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.menu .btn{font-size:17px;padding:10px}
+.stage{padding:18px 16px;text-align:center}
+.chip{display:inline-block;padding:4px 14px;border-radius:99px;border:3px solid var(--line);font-weight:800;font-size:14px;color:#1e2554}
+.lawno{font-size:30px;margin:10px 0 4px}
+.lawtxt{font-size:21px;font-weight:700;line-height:1.45;margin:8px 0 6px}
+.scene{font-size:clamp(56px,17vw,86px);margin:6px 0;letter-spacing:6px;animation:shake 2.6s ease-in-out infinite;display:inline-block}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-6deg) scale(1.05)}85%{transform:rotate(6deg)}92%{transform:rotate(-3deg)}}
+.sit{font-size:18px;font-weight:500;margin:4px 0 14px;text-align:start}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 14px;font-size:17px;font-weight:500;box-shadow:0 4px 0 var(--line);display:flex;gap:10px;align-items:flex-start;min-height:56px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#1e2554;display:grid;place-items:center;font-size:15px;border:2px solid var(--line)}
+.opt:disabled{opacity:.35;box-shadow:none;transform:translateY(4px)}
+.opt span{flex:1}.opt.dis{opacity:.35;box-shadow:none;transform:translateY(4px);pointer-events:none}
+.spk{flex:none;width:40px;height:40px;border-radius:50%;background:#4cc9f0;border:2px solid var(--line);font-size:18px;display:inline-grid;place-items:center;vertical-align:middle;margin-inline-start:6px;color:#1e2554;box-shadow:0 2px 0 var(--line);font-style:normal;line-height:1}
+.spk.on{background:var(--coral);animation:pulse 1s ease-in-out infinite}
+.opt.trap{background:#ffe1e1;color:#1e2554}.opt.meh{background:#ffecc8;color:#1e2554}.opt.smart{background:#c9f5df;color:#1e2554}
+.fb{margin-top:14px;padding:14px;border-radius:20px;border:3px solid var(--line);text-align:start;animation:pop .35s ease-out;color:#1e2554}
+.fb h3{font-size:24px;margin-bottom:4px}
+.fb.trap{background:#ffd0d0}.fb.meh{background:#ffe2a8}.fb.smart{background:#aef0cf}
+.fb .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+</style>
+
+<style>
+.card{padding:0;overflow:hidden;animation:flip .6s ease-out}
+@keyframes flip{from{transform:perspective(800px) rotateY(80deg);opacity:0}}
+.card .head{padding:16px;text-align:center;border-bottom:3px solid var(--line);color:#1e2554}
+.card .head .ic{font-size:58px;line-height:1.1}
+.card .head h2{font-size:30px}
+.stars{font-size:28px;letter-spacing:4px;margin-top:4px}
+.card .body{padding:14px 16px;display:grid;gap:12px}
+.sec{border-radius:16px;padding:10px 14px;border:2px dashed var(--soft)}
+.sec h3{font-size:19px;margin-bottom:2px}
+.moral{background:var(--sun);color:#1e2554;border:3px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:800;font-size:19px;text-align:center}
+.joke{font-style:italic;color:var(--soft)}
+.talk{background:#dff3ff;color:#1e2554;border:3px solid var(--line);border-radius:16px;padding:12px 14px}
+.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ac{aspect-ratio:3/4;border:3px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center;font-size:12px;font-weight:700;line-height:1.2;color:#1e2554}
+.ac b{font-size:30px;margin-bottom:4px}
+.ac.lock{background:var(--card);color:var(--soft);font-size:26px}
+.ov{position:fixed;inset:0;background:#0009;z-index:5;display:grid;place-items:center;padding:16px;overflow:auto}
+.ov>div{max-width:560px;width:100%;max-height:92dvh;overflow:auto}
+.cert{padding:22px 18px;text-align:center;border-width:5px;background:repeating-linear-gradient(45deg,var(--card) 0 14px,light-dark(#fff8e2,#262e63) 14px 28px)}
+.cert h1{font-size:clamp(30px,8vw,42px)}
+.cert .nm{font-family:'Secular One';font-size:40px;color:var(--coral);margin:8px 0}
+.icons{font-size:26px;letter-spacing:3px;margin:10px 0;line-height:1.5}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:700;z-index:9;animation:pop .3s}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:8}
+.credit{text-align:center;color:var(--soft);font-size:13px;margin-top:22px}
+</style>
+<canvas id="cf"></canvas>
+
+<script>
+{
+const CH=[
+ {n:'בבוקר ובבית',ic:'🏠',c:'#ffb703',d:'טוסטים, גרביים וחדרים מבולגנים',q:'מה הבוקר הכי מבולגן שהיה לכם? מה הייתם עושים אחרת היום?'},
+ {n:'בבית הספר',ic:'🏫',c:'#4cc9f0',d:'מבחנים, טעויות ועבודה בקבוצה',q:'ספרו להורים על טעות שלמדתם ממנה. ואבא ואמא – עכשיו תורכם לספר על טעות שלכם!'},
+ {n:'עם חברים',ic:'🤝',c:'#ff8fab',d:'סודות, מריבות וחברים חדשים',q:'מתי מישהו עשה לכם משהו נחמד שלא ציפיתם לו? ולמי אתם יכולים לעשות משהו כזה מחר?'},
+ {n:'רגשות גדולים',ic:'🌋',c:'#ff7b54',d:'כעס, פחד, קנאה והפסדים',q:'איפה בגוף אתם מרגישים כעס? ופחד? ושמחה? בואו נתרגל ביחד 3 נשימות של פרח ונר.'},
+ {n:'זמן, כסף ומסכים',ic:'⏰',c:'#2ec4b6',d:'מסכים, דמי כיס ותוכניות שהשתבשו',q:'על מה הייתם רוצים לחסוך? כמה כסף צריך, וכמה שבועות זה ייקח?'}
+];
+const T='trap',M='meh',G='smart';
+const L=[
+// ch0
+{ch:0,law:'טוסט עם שוקולד תמיד נופל על הצד המרוח. ותמיד על השטיח הכי יקר בבית.',sc:'🍞🍫💥',
+ sit:'אתם ממהרים לבית הספר, ובום! הטוסט נפל על השטיח בסלון. כתם שוקולד ענק. אמא עוד רגע נכנסת…',
+ o:[['לדחוף את הטוסט מתחת לספה ולהעמיד פנים שלא קרה כלום',T,'אוי. אחרי יומיים יש ריח מוזר, נמלים חוגגות, ואמא מגלה. עכשיו זה כבר לא רק כתם – זו גם הסתרה. 🐜'],
+    ['לצעוק: "זה לא אני! זה… החתול!"',T,'רגע, אין לכם חתול. 😼 כשמאשימים מישהו אחר, אף אחד כבר לא מאמין לנו – גם כשאנחנו צודקים.'],
+    ['להרים את הטוסט, לנגב עם מגבון ולספר לאמא מה קרה',G,'בדיוק! אמא אמרה "תודה שסיפרת", וביחד ניקיתם תוך דקה. תקלה קטנה נשארה קטנה. 👏']],
+ sk:'לקחת אחריות',si:'🦸',tr:'כשמשהו משתבש בגללי: 1) מודים – "זה קרה לי". 2) מתקנים מה שאפשר. 3) לומדים – בפעם הבאה אוכלים ליד השולחן.',
+ mo:'תקלה שמודים בה – נגמרת מהר. תקלה שמסתירים – רק גדלה.',jk:'הטוסט לא נפל. הוא פשוט רצה להכיר את השטיח מקרוב.'},
+{ch:0,law:'כשהכי ממהרים – תמיד חסרה גרב אחת. השנייה עברה לגור במימד אחר.',sc:'🧦❓⏰',
+ sit:'ההסעה מגיעה בעוד 5 דקות. יש לכם גרב אחת. רק אחת. איפה השנייה?!',
+ o:[['לשכב על הרצפה ולצעוק: "אף פעם אין לי כלום בבית הזה!"',T,'הצעקות לא מוצאות גרביים. 😅 עכשיו נשארו 3 דקות, וכולם עצבניים.'],
+    ['להפוך את כל המגירות ולפזר הכול על הרצפה',M,'אולי תמצאו… אבל אחר כך מחכה לכם בלגן ענק לסדר. ומה עם מחר?'],
+    ['לשים זוג אחר עכשיו, ומהערב להכין בגדים לפני השינה',G,'גאונים! יצאתם בזמן, ומעכשיו הבוקר שלכם רגוע. מרפי מתוסכל. 😎']],
+ sk:'תכנון מראש',si:'📋',tr:'ערב לפני: מכינים בגדים, ממלאים תיק, שמים נעליים ליד הדלת. הבוקר אוהב ילדים מוכנים.',
+ mo:'5 דקות של הכנה בערב חוסכות 15 דקות של לחץ בבוקר.',jk:'הגרב שלי לא נעלמה. היא יצאה לטיול מסביב לעולם ותחזור עם מתנות.'},
+{ch:0,law:'ככל שמחכים יותר לסדר את החדר – הבלגן גדל. כנראה הוא עושה את זה בלילה, כשכולם ישנים.',sc:'🧸👕🌪️',
+ sit:'אבא אומר: "החדר הזה נראה כמו אחרי טורנדו. לסדר עד הערב!" אתם מסתכלים על הערימה… מאיפה בכלל מתחילים?',
+ o:[['לדחוף את הכול לארון ולסגור מהר את הדלת',T,'הדלת נסגרה… ואז נפתחה. מפולת של צעצועים על הראש! 🧸💥'],
+    ['לחכות. אולי מישהו אחר יסדר במקומי',T,'אף אחד לא הגיע. 🙃 עכשיו כבר ערב, ואבא פחות חייכן.'],
+    ['לחלק למשימות קטנות: קודם רק בגדים, אחר כך רק ספרים, ובסוף צעצועים',G,'וואו! כל משימה לקחה 5 דקות, ופתאום החדר מסודר. משימה ענקית = הרבה משימות קטנות. 💪']],
+ sk:'לפרק משימה גדולה',si:'🧩',tr:'שיטת הפיצה: לא אוכלים פיצה שלמה בביס אחד – חותכים למשולשים. גם משימה גדולה חותכים לחתיכות קטנות, ועושים אחת-אחת.',
+ mo:'כל משימה ענקית מתחילה בצעד אחד קטן.',jk:'החדר שלי לא מבולגן. הוא מסודר בשיטה סודית שרק אני מבין.'},
+{ch:0,law:'שיעורי הבית נזכרים בעצמם תמיד בתשע בלילה. בדיוק כשכבר בפיג׳מה.',sc:'📓🌙😱',
+ sit:'אתם כבר במיטה, ופתאום: "אוי! היה תרגיל בחשבון למחר!"',
+ o:[['"אעשה מחר בהפסקה, יהיה בסדר"',T,'בהפסקה כולם משחקים, אין זמן, ואתם מגיעים לשיעור בלי התרגיל. 😬'],
+    ['לקום ולעשות מהר-מהר, בלי לבדוק כלום',M,'לפחות עשיתם! אבל בחיפזון יצאו כמה טעויות, וגם הלכתם לישון מאוחר.'],
+    ['לעשות עכשיו בקצרה, ומחר לקבוע כלל: "קודם שיעורים, אחר כך מסכים"',G,'כל הכבוד! הצלתם את המצב וגם בניתם הרגל חדש. מחר מרפי כבר לא יתפוס אתכם. ⭐']],
+ sk:'קודם חובה, אחר כך כיף',si:'⚖️',tr:'חוזרים מבית הספר ← בודקים ביומן מה יש ← עושים ← ואז נהנים בלי שום דאגה בראש.',
+ mo:'כיף אחרי שסיימת הוא הכיף הכי טעים.',jk:'שיעורי הבית שלי כנראה ינשופים – הם מתעוררים רק בלילה. 🦉'},
+// ch1
+{ch:1,law:'השאלה היחידה שלא למדת – תופיע במבחן. ותהיה שווה 20 נקודות.',sc:'📝❓😰',
+ sit:'אתם פותחים את המבחן. שאלה 1: אין לכם מושג. הלב מתחיל לדפוק מהר…',
+ o:[['להיתקע על השאלה הזאת כל המבחן ולהילחץ',T,'הזמן נגמר, ולא הגעתם לשאלות שכן ידעתם. 😩 הלחץ גנב לכם נקודות.'],
+    ['להציץ במבחן של מי שיושב לידכם',T,'המורה ראתה. 😳 עכשיו יש בעיה גדולה בהרבה משאלה אחת קשה. וחוץ מזה – אולי הוא בכלל טעה?'],
+    ['לנשום, לדלג, לענות קודם על מה שיודעים ולחזור אליה בסוף',G,'מעולה! עניתם על כל השאר, נרגעתם, ובסוף אפילו נזכרתם בחצי תשובה. 🧠']],
+ sk:'קודם מה שאני יודע',si:'🧠',tr:'במבחן: 1) נושמים 3 נשימות. 2) עונים קודם על הקל. 3) חוזרים לקשה בסוף. 4) כותבים כל מה שיודעים – גם חצי תשובה שווה נקודות.',
+ mo:'לא צריך לדעת הכול כדי להצליח. צריך להשתמש טוב במה שיודעים.',jk:'השאלה הזאת כנראה התבלבלה – היא בכלל שייכת למבחן של אחי הגדול.'},
+{ch:1,law:'כשאתם יודעים את התשובה – המורה לא רואה אתכם. כשלא – היא בוחרת דווקא בכם.',sc:'🙋👀❗',
+ sit:'המורה שואלת שאלה, מסתכלת סביב, ו… "כן, את/ה!" אין לכם מושג מה התשובה.',
+ o:[['לצעוק: "זה לא הוגן! למה תמיד אני?!"',T,'הכיתה מסתכלת, המורה מופתעת. התלונה לא עזרה – רק הפכה רגע קטן לסיפור גדול. 😶'],
+    ['להמציא תשובה מצחיקה כדי שכולם יצחקו',M,'כולם צחקו, אבל המורה לא. 😐 וגם עדיין לא יודעים את התשובה.'],
+    ['להגיד בכנות: "אני לא בטוח/ה. אפשר להסביר שוב?"',G,'אמיץ! המורה חייכה והסבירה שוב – ועוד שלושה ילדים גילו שגם הם לא הבינו. 🙌']],
+ sk:'האומץ לשאול',si:'🙋',tr:'המשפט הקסום: "אני עוד לא יודע, אפשר הסבר?" זו לא חולשה – ככה לומדים. גם מדענים גדולים שואלים כל הזמן.',
+ mo:'מי ששואל מתבייש דקה. מי שלא שואל – לא יודע הרבה זמן.',jk:'ידעתי את התשובה. היא פשוט יצאה להפסקה מוקדם.'},
+{ch:1,law:'בכל עבודה בקבוצה יש תמיד אחד שלא עושה כלום. ואם אין כזה… אולי זה אתם. 😉',sc:'👧👦🧒',
+ sit:'אתם מכינים פרויקט על החלל עם עוד שני ילדים. אחד מהם רק מצייר חלליות במחברת ולא עוזר.',
+ o:[['לעשות הכול לבד ולכעוס בשקט',M,'הפרויקט יצא בסדר, אבל אתם עייפים וכועסים. וזו בכלל לא הייתה עבודת צוות. 😤'],
+    ['לצעוק עליו מול כולם: "אתה עצלן!"',T,'הוא נעלב, כולם מתוחים, ועכשיו אף אחד לא עובד. 😶'],
+    ['לחלק תפקידים ולהציע לו: "אתה מצייר מעולה – תצייר את הכוכבים?"',G,'הוא התלהב! הציורים שלו היו הכי יפים בעבודה. כל אחד טוב במשהו אחר. 🚀']],
+ sk:'עבודת צוות',si:'🤝',tr:'בעבודה בקבוצה: מחלקים תפקידים לפי מה שכל אחד אוהב, כותבים מי עושה מה, ומפרגנים אחד לשני.',
+ mo:'ביחד עושים דברים שאף אחד לא יכול לעשות לבד.',jk:'הוא לא עצלן – הוא פשוט היה במצב "חיסכון בסוללה".'},
+{ch:1,law:'את הטעות בדף העבודה תגלו בדיוק דקה אחרי שהגשתם. אף פעם לא דקה לפני.',sc:'📄✏️🤦',
+ sit:'הגשתם את דף העבודה, ובדרך להפסקה אתם קולטים: "אוי, כתבתי 7×8=54!"',
+ o:[['להגיד לעצמכם: "אני גרוע/ה, אני תמיד טועה"',T,'המשפט הזה לא נכון! 🙅 טעות אחת לא אומרת עליכם כלום. היא רק אומרת שעוד לא תרגלתם מספיק את 7×8.'],
+    ['להתעלם ולקוות שהמורה לא תשים לב',M,'אולי. אבל בפעם הבאה תעשו בדיוק אותה טעות… 🔁'],
+    ['לרשום את הטעות ולתרגל: 7×8=56. בפעם הבאה – כבר יודעים!',G,'בדיוק ככה! טעות שלומדים ממנה הופכת לכוח-על. את 56 כבר לא תשכחו. 💡']],
+ sk:'ללמוד מטעויות',si:'💡',tr:'מוסיפים את המילה "עוד": לא "אני לא יודע" – אלא "אני עוד לא יודע". כל טעות מראה בדיוק מה ללמוד.',
+ mo:'טעות היא לא סוף הדרך – היא שלט שמראה לאן להמשיך.',jk:'7×8=54? פשוט נתתי למספר 56 יום חופש.'},
+// ch2
+{ch:2,law:'סוד שסיפרתם לחבר אחד – כל הכיתה יודעת עד ההפסקה הגדולה.',sc:'🤫👂📢',
+ sit:'סיפרתם לחבר/ה הכי טוב/ה שאתם מפחדים מכלבים. בהפסקה, ילד אחר נובח עליכם וצוחק.',
+ o:[['לגלות לכולם סוד מביך שלו/ה בחזרה',T,'עכשיו שניכם נפגעים, והכיתה מקבלת שני סיפורים במקום אחד. נקמה לא מתקנת – היא מכפילה. 💔'],
+    ['להפסיק לדבר איתו/ה לנצח',M,'זה מגן עליכם… אבל אולי מאבדים חבר/ה טוב/ה בגלל טעות אחת, ובלי להבין למה זה קרה.'],
+    ['לדבר בשקט: "נפגעתי כשסיפרת. חשוב לי שסודות יישארו בינינו"',G,'החבר/ה התנצל/ה – הוא/היא בכלל לא ידע/ה שזה כל כך חשוב לכם. ככה חברות נעשית חזקה יותר. 🫂']],
+ sk:'לדבר במשפטי "אני מרגיש"',si:'💬',tr:'משפט קסם בשלושה חלקים: "אני מרגיש… (נפגע) כש… (סיפרת את הסוד) ואני רוצה ש… (זה יישאר בינינו)". בלי להאשים ובלי לצעוק.',
+ mo:'חבר אמיתי הוא לא מי שאף פעם לא טועה – אלא מי שמתקן אחרי טעות.',jk:'הסוד שלי כנראה עובד בחדשות. הוא פשוט היה חייב לשדר.'},
+{ch:2,law:'כשבוחרים קבוצות – החבר הכי טוב שלכם תמיד בקבוצה השנייה.',sc:'⚽🔴🔵',
+ sit:'בשיעור ספורט מחלקים קבוצות. אתם באדומים, וכל החברים שלכם בכחולים. בקבוצה שלכם אתם כמעט לא מכירים אף אחד.',
+ o:[['לעזוב את המגרש ולהגיד "אני לא משחק"',T,'המשחק ממשיך בלעדיכם, ואתם יושבים בצד ומשתעממים. ההפסד הכי גדול – לא לשחק בכלל. 🪑'],
+    ['לשחק בלי חשק ולהאשים את הקבוצה כשמפסידים',M,'הקבוצה מרגישה שאתם לא איתם. אף אחד לא נהנה – כולל אתם.'],
+    ['לשחק הכי טוב שאפשר, לעודד את הקבוצה – ולהכיר חברים חדשים',G,'הבקעתם, עודדתם, ומישהו מהקבוצה הזמין אתכם לשחק איתו מחר. חבר חדש! 🎉']],
+ sk:'רוח ספורטיבית',si:'🏅',tr:'לא תמיד בוחרים עם מי משחקים – אבל תמיד בוחרים איך משחקים: מעודדים, מפרגנים ונהנים.',
+ mo:'כל קבוצה חדשה היא הזדמנות לחבר חדש.',jk:'החבר שלי בקבוצה השנייה רק כדי שיהיה לי את מי לנצח.'},
+{ch:2,law:'הריב הכי גדול עם החבר הכי טוב מתחיל תמיד מהדבר הכי קטן. כמו מי יושב ליד החלון.',sc:'🚌😤😤',
+ sit:'באוטובוס לטיול שנתי, שניכם רוצים לשבת ליד החלון. "אני הייתי פה ראשון!" "לא, אני!"',
+ o:[['לצעוק חזק יותר עד שמישהו מוותר',T,'כל האוטובוס מסתכל, המורה כועסת, ואף אחד לא נהנה מהנוף. 😾'],
+    ['לשים ברוגז לכל הטיול',M,'ישבתם ליד החלון… לבד. וכל הטיול היה עצוב בלי החבר/ה.'],
+    ['להציע: "אתה בהלוך, אני בחזור. מסכים?"',G,'מושלם! שניכם קיבלתם חלון, ונשאר לכם כוח לצחוק כל הדרך. 😄']],
+ sk:'פתרון הוגן',si:'⚖️',tr:'שואלים: "איך שנינו יכולים להרוויח?" – מתחלפים, מחלקים, מטילים מטבע או ממציאים פתרון שלישי.',
+ mo:'בריב בין חברים – או ששניכם מנצחים, או ששניכם מפסידים.',jk:'החלון בכלל לא של אף אחד מאיתנו – הוא של האוטובוס.'},
+{ch:2,law:'הילד החדש בכיתה תמיד נשאר לבד בהפסקה. בדיוק כשכולם הכי עסוקים במשחק.',sc:'🧍🌳🏃',
+ sit:'בהפסקה אתם משחקים תופסת. אתם רואים את הילד החדש עומד ליד הספסל, לבד, ומסתכל עליכם.',
+ o:[['להמשיך לשחק. זה לא העניין שלי',M,'המשחק היה כיף. אבל הילד החדש חזר הביתה ואמר שאף אחד לא רוצה לשחק איתו. 😢'],
+    ['לצחוק עליו עם כולם שהוא מוזר',T,'זה פוגע מאוד. 💔 תחשבו איך הייתם מרגישים ביום הראשון בבית ספר חדש.'],
+    ['לרוץ אליו ולהגיד: "רוצה להצטרף? אתה איתנו!"',G,'הפנים שלו האירו! 🌟 התברר שהוא הכי מהיר בכיתה. הזמנה אחת קטנה שינתה לו את כל היום.']],
+ sk:'אמפתיה',si:'❤️',tr:'שואלים את עצמנו: "איך אני הייתי מרגיש במקומו?" ועושים את מה שהיינו רוצים שיעשו בשבילנו.',
+ mo:'מילה טובה אחת יכולה להיות הדבר הכי חשוב שקרה למישהו היום.',jk:'חיפשתי שחקן חדש לקבוצה – ומצאתי חבר חדש. מרפי בהלם.'},
+// ch3
+{ch:3,law:'הסוללה של הטאבלט נגמרת תמיד בשלב האחרון של המשחק. שנייה לפני הניצחון.',sc:'🎮🔋😡',
+ sit:'עוד קפיצה אחת וניצחתם את הבוס! ואז… המסך שחור. 0% סוללה. אתם מרגישים הר געש בבטן.',
+ o:[['לזרוק את הטאבלט על הספה ולצעוק',T,'הטאבלט קפץ ונחת על הרצפה. 😱 עכשיו יש לו גם סדק. הכעס קיבל החלטה – ולא החלטה טובה.'],
+    ['לצעוק על אח שלי שהוא לא טען אותו',T,'אח שלכם נעלב, אתם רבים, והטאבלט… עדיין לא טעון.'],
+    ['לעצור, לקחת 3 נשימות, לחבר למטען ולמצוא משהו אחר לעשות בינתיים',G,'הר הגעש נרגע. 🌋➡️⛰️ אחרי חצי שעה חזרתם – וניצחתם את הבוס!']],
+ sk:'לנשום לפני שמתפוצצים',si:'🌬️',tr:'תרגיל הפרח והנר: מריחים פרח דמיוני (שואפים דרך האף) ומכבים נר דמיוני (נושפים לאט מהפה). 3 פעמים. הכעס יורד, והמוח חוזר לעבוד.',
+ mo:'מותר לכעוס. אבל אנחנו מחליטים מה לעשות – לא הכעס.',jk:'הטאבלט לא כבה. הוא ראה כמה אני טוב – והתעלף.'},
+{ch:3,law:'במשחק קופסה, הקובייה תמיד נותנת 1 כשצריך 6. ולאחות שלך – תמיד 6.',sc:'🎲🎲😖',
+ sit:'אתם משחקים סולמות וחבלים עם המשפחה. נחש ענק מוריד אתכם להתחלה, ואחותכם מנצחת.',
+ o:[['להפוך את הלוח ולהגיד "המשחק הזה טיפשי!"',T,'כל החלקים על הרצפה, כולם עצובים, ואף אחד לא ירצה לשחק איתכם בפעם הבאה. 😞'],
+    ['להגיד "רימית!" ולצאת מהחדר',T,'היא לא רימתה. 🎲 ככה זה עם קובייה – לפעמים יש מזל, ולפעמים לא.'],
+    ['להגיד לה "כל הכבוד!" ולבקש: "עוד סיבוב?"',G,'אלופים! 🏆 בסיבוב הבא דווקא ניצחתם – וכולם שמחו בשבילכם, כי גם אתם שמחתם בשבילה.']],
+ sk:'לדעת להפסיד',si:'🏆',tr:'מנצח אמיתי יודע גם להפסיד: אומרים "כל הכבוד", זוכרים שזה רק משחק, ומנסים שוב.',
+ mo:'במשחק – לפעמים מנצחים, ולפעמים לומדים.',jk:'לא הפסדתי. נתתי לאחותי להרגיש איך זה לנצח. 😇'},
+{ch:3,law:'דקה לפני שמציגים מול הכיתה – הבטן מתחילה לעשות סלטות.',sc:'🎤🦋😳',
+ sit:'עוד רגע תורכם להציג עבודה מול כל הכיתה. הידיים מזיעות, והבטן מלאה פרפרים.',
+ o:[['להגיד למורה שכואבת לי הבטן ולברוח לאחות',T,'פעם אחת זה עובד… אבל הפחד נשאר ואפילו גדל. בפעם הבאה יהיה עוד יותר קשה. 🙈'],
+    ['להעמיד פנים שאני בכלל לא מפחד/ת',M,'קשה להסתיר פרפרים. 🦋 וכשמתעלמים מהם, הם עושים עוד יותר רעש.'],
+    ['לנשום, להגיד לעצמי "זו התרגשות – זה כוח!", ולהתחיל במשפט הראשון שהכנתי',G,'המשפט הראשון יצא, ואחריו הכול זרם. 🎤 בסוף מחאו לכם כפיים!']],
+ sk:'אומץ',si:'🦁',tr:'אומרים לפחד: "שלום, אני רואה אותך. ובכל זאת אני עושה את זה." מתאמנים בבית מול המראה, ומכינים משפט פתיחה אחד בעל פה.',
+ mo:'אומץ זה לא להרגיש בלי פחד – זה לעשות למרות הפחד.',jk:'הפרפרים בבטן שלי פשוט באו לראות את ההצגה.'},
+{ch:3,law:'לחבר שלכם תמיד יש בדיוק את הדבר שאתם הכי רוצים. ובצבע שאתם הכי אוהבים.',sc:'👟✨😒',
+ sit:'החבר/ה מגיע/ה לכיתה עם נעלי ספורט חדשות ומגניבות – בדיוק אלה שחלמתם עליהן.',
+ o:[['להגיד: "הן בכלל מכוערות"',T,'החבר/ה נעלב/ה. 😕 ובפנים אתם יודעים שזה לא נכון – ומרגישים עוד יותר רע.'],
+    ['לחזור הביתה ולבכות עד שיקנו לי אותן היום',M,'בכי לא קונה נעליים. 😅 וגם אם כן – מחר יהיה למישהו משהו אחר.'],
+    ['להגיד "תתחדש/י!", ובערב לחשוב על 3 דברים שאני שמח/ה שיש לי',G,'כשמפרגנים – גם לנו נעים. 😊 פתאום שמתם לב כמה דברים טובים יש לכם. ואם עדיין רוצים – אפשר לחסוך!']],
+ sk:'הכרת תודה',si:'🙏',tr:'כל ערב לפני השינה: 3 דברים טובים שקרו היום או שיש לי. המוח מתאמן לראות את הטוב.',
+ mo:'עשיר הוא מי ששמח במה שיש לו.',jk:'הנעליים שלו מגניבות, אבל הרגליים שלי יותר מהירות. 😜'},
+// ch4
+{ch:4,law:'"עוד 5 דקות" מול המסך הופכות תמיד לשעה. ו"עוד 5 דקות" של שיעורים מרגישות כמו שנה.',sc:'📱⏳🌀',
+ sit:'אמא קוראת: "סוגרים את המסך!" ואתם עונים: "עוד 5 דקות!" – בפעם השלישית.',
+ o:[['להתווכח: "אבל כולם בכיתה משחקים יותר!"',T,'הוויכוח לקח 10 דקות, אמא כועסת, והמסך נלקח לכל הערב. 😬'],
+    ['להגיד "כן, כן" ולהמשיך לשחק בשקט',T,'אמא חזרה וראתה. 😶 עכשיו היא כבר לא סומכת על ה"כן" שלכם.'],
+    ['לכוון טיימר בעצמי, וכשהוא מצלצל – לסגור לבד',G,'אמא בהלם – ומעכשיו נותנת לכם להחליט לבד יותר פעמים. זו שליטה עצמית! ⏰']],
+ sk:'שליטה עצמית',si:'⏱️',tr:'משחקים בנויים כך שיהיה קשה להפסיק. מנצחים אותם בחוכמה: מחליטים מראש כמה זמן, מכוונים טיימר ועוצרים בסוף שלב.',
+ mo:'מי ששולט בעצמו – הוא הגיבור הכי חזק.',jk:'המסך שלי מכושף: 5 דקות שם = שעה בעולם האמיתי. 🧙'},
+{ch:4,law:'הצעצוע הכי שווה בעולם מופיע תמיד יום אחרי שבזבזתם את כל דמי הכיס על ממתקים.',sc:'🍬💸🧱',
+ sit:'אתמול קניתם ממתקים בכל הכסף. היום ראיתם בחנות ערכת לגו מדהימה. הכיס ריק.',
+ o:[['לבקש מכל המשפחה הלוואה, עכשיו!',M,'סבתא נתנה, אבל עכשיו אתם חייבים לה… ושוב אין כסף לשבועות הקרובים. 🔁'],
+    ['להתבאס ולהגיד "אף פעם לא יהיה לי מספיק כסף"',T,'ה"אף פעם" הזה לא נכון. אפשר לחסוך! 🙂'],
+    ['לחשב: הלגו עולה 80 ₪, אני מקבל/ת 20 ₪ בשבוע – אחסוך 4 שבועות!',G,'תוכנית מעולה! אחרי 4 שבועות קניתם בעצמכם – וזה הרגיש הרבה יותר טוב מסתם לקבל. 🐷']],
+ sk:'חיסכון ותכנון',si:'🐷',tr:'לפני כל קנייה שואלים: "אני באמת צריך את זה עכשיו – או שאני מעדיף משהו גדול יותר אחר כך?" מחלקים: קצת לבזבז, קצת לחסוך.',
+ mo:'מי שיודע לחכות – מקבל דברים גדולים יותר.',jk:'הממתקים כבר בבטן, הלגו מחכה בחנות – ושניהם מחייכים אליי.'},
+{ch:4,law:'ההודעה שכתבתם בכעס בקבוצה – תגיע בדיוק לאדם הלא נכון.',sc:'📲😠📨',
+ sit:'מישהו בקבוצת הכיתה כתב משהו מעצבן. האצבעות כבר מקלידות תשובה עם המון סימני קריאה!!!',
+ o:[['לשלוח מיד, ועוד אחת חזקה יותר',T,'כולם ראו, מישהו צילם מסך, וההורים של כולם כבר יודעים. מה שנשלח לרשת – נשאר ברשת. 😱'],
+    ['לשלוח ואז למחוק מהר',M,'שלושה ילדים כבר ראו. מחיקה לא מוחקת את מה שאנשים זוכרים.'],
+    ['לחכות 10 שניות ולשאול: "הייתי אומר/ת את זה בפנים?" – ואם לא, לא שולחים',G,'מחקתם את הטיוטה, ובבוקר כבר לא כעסתם בכלל. 🧘 ואם משהו באמת מפריע – מדברים בפנים או מספרים להורים.']],
+ sk:'לחשוב לפני ששולחים',si:'✋',tr:'חוק 10 השניות: לפני כל הודעה בכעס – סופרים עד 10 ושואלים: "זה נכון? זה נחמד? זה עוזר?" אם יש "לא" – לא שולחים.',
+ mo:'על מילה שלא אמרתם – אף פעם לא תצטערו.',jk:'הטלפון שלי לא שולח הודעות כועסות. רק מדבקות של חתולים. 🐱'},
+{ch:4,law:'יום הכיף בים שתכננתם כל השבוע – בדיוק אז יורד גשם.',sc:'🏖️🌧️☔',
+ sit:'חיכיתם כל השבוע ליום בים. מתעוררים בבוקר – ובחוץ סערה. ההורים אומרים: "לא נוסעים".',
+ o:[['להתבאס כל היום: "הכול הרוס! תמיד הכול נהרס לי!"',T,'יום שלם עבר במצב רוח רע. הגשם הרס בוקר אחד – אבל הבאסה הרסה את כל השאר. 🌧️'],
+    ['להאשים את ההורים שלא בדקו תחזית',M,'ההורים עצובים בדיוק כמוכם. האשמה לא מחזירה את השמש.'],
+    ['לחשוב על תוכנית ב׳: מבצר כריות ענק, פיקניק על השטיח וסרט!',G,'זה היה היום הכי כיף בחודש! 🏰🍿 ובשבוע הבא – נסעתם לים. מרפי הפסיד בגדול.']],
+ sk:'תוכנית ב׳',si:'🔄',tr:'כשהתוכנית נהרסת שואלים: "מה כן אפשר לעשות עכשיו?" לכל תוכנית א׳ מחכה תוכנית ב׳ – ולפעמים היא אפילו יותר טובה.',
+ mo:'חוק מרפי אומר שדברים ישתבשו. אבל אתם מחליטים מה עושים אחר כך.',jk:'השמיים פשוט רצו לשחק איתנו במים – רק מלמעלה. ☔'}
+];
+const AV=['🦊','🐼','🦁','🐸','🦄','🐯'];
+const KEY='murphy-kids-v1';
+let S={players:{},cur:null};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=()=>S.players[S.cur];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stars=()=>Object.values(P().done).reduce((a,b)=>a+b,0);
+const doneCount=()=>Object.keys(P().done).length;
+const chDone=c=>L.every((l,i)=>l.ch!==c||P().done[i]);
+
+// sound
+let AC=null;
+function tone(fs,dur=.12,type='sine'){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,t+i*dur);g.gain.exponentialRampToValueAtTime(.001,t+i*dur+dur*1.6);o.connect(g).connect(AC.destination);o.start(t+i*dur);o.stop(t+i*dur+dur*1.7)})}catch(e){}}
+const sGood=()=>tone([523,659,784,1047],.1,'triangle'),sBad=()=>tone([330,247],.16,'sawtooth'),sMeh=()=>tone([440,392],.14,'triangle'),sTap=()=>tone([660],.05,'square');
+
+// confetti
+const cv=document.getElementById('cf'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(n=120){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#ffcf3f','#ff5d5d','#4cc9f0','#1fbf7a','#ff8fab','#2ec4b6'];
+ for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:Math.random()*-14-3,r:Math.random()*6+4,c:cols[i%6],a:Math.random()*6,life:120});
+ if(!raf)raf=requestAnimationFrame(step)}
+function step(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0);parts.forEach(p=>{p.vy+=.4;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});raf=parts.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+// speech
+let curBtn=null,warned=false;
+const clean=t=>String(t).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').replace(/(\p{L}+)\/\p{L}+/gu,'$1').replace(/×/g,' כפול ').replace(/=/g,' שווה ').replace(/₪/g,' שקלים').replace(/[←→↺"״]/g,' ').replace(/\s+/g,' ').trim();
+const heVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^(he|iw)/i.test(v.lang))}catch(e){return null}};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}if(curBtn)curBtn.classList.remove('on');curBtn=null}
+function say(t,btn){
+ if(!('speechSynthesis' in window)){toast('ההקראה לא נתמכת במכשיר הזה');return}
+ const again=curBtn===btn;stopSay();if(again)return;
+ const u=new SpeechSynthesisUtterance(clean(t));u.lang='he-IL';u.rate=.92;const v=heVoice();if(v)u.voice=v;
+ else if(!warned&&speechSynthesis.getVoices().length){warned=true;toast('לא נמצא קול בעברית במכשיר – נסו להתקין קול עברי בהגדרות')}
+ u.onend=u.onerror=()=>{btn.classList.remove('on');if(curBtn===btn)curBtn=null};
+ btn.classList.add('on');curBtn=btn;speechSynthesis.speak(u);
+}
+const spk=t=>`<button class="spk" data-t="${esc(t)}" aria-label="הקראה בקול">🔊</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.spk');if(!b)return;e.stopPropagation();e.preventDefault();say(b.dataset.t,b)},true);
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+const OWL=`<svg class="owl" viewBox="0 0 200 210" aria-label="פרופסור מרפי הינשוף"><ellipse cx="100" cy="200" rx="60" ry="8" fill="#0002"/><path d="M45 70 L35 25 L70 50 Z M155 70 L165 25 L130 50 Z" fill="#8a4b2a" stroke="#1e2554" stroke-width="5" stroke-linejoin="round"/><ellipse cx="100" cy="120" rx="68" ry="78" fill="#c46a35" stroke="#1e2554" stroke-width="5"/><ellipse cx="100" cy="145" rx="42" ry="48" fill="#f5c98b"/><path d="M75 135 q8 8 16 0 M109 135 q8 8 16 0 M84 160 q8 8 16 0 M100 160 q8 8 16 0" fill="none" stroke="#c46a35" stroke-width="3"/><path d="M34 110 q-22 30 0 62 q14-26 0-62Z M166 110 q22 30 0 62 q-14-26 0-62Z" fill="#8a4b2a" stroke="#1e2554" stroke-width="5" stroke-linejoin="round"/><circle cx="72" cy="85" r="26" fill="#fff" stroke="#1e2554" stroke-width="5"/><circle cx="128" cy="85" r="26" fill="#fff" stroke="#1e2554" stroke-width="5"/><circle cx="76" cy="88" r="11" fill="#1e2554"/><circle cx="124" cy="88" r="11" fill="#1e2554"/><circle cx="80" cy="84" r="4" fill="#fff"/><circle cx="128" cy="84" r="4" fill="#fff"/><path d="M98 85 h4" stroke="#1e2554" stroke-width="5"/><path d="M92 104 L100 120 L108 104 Z" fill="#ffcf3f" stroke="#1e2554" stroke-width="4" stroke-linejoin="round"/><path d="M84 190 l-6 12 M92 192 l0 12 M116 190 l6 12 M108 192 l0 12" stroke="#ff9f1c" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="40" r="16" fill="#ffcf3f" stroke="#1e2554" stroke-width="4"/><path d="M155 58 h10" stroke="#1e2554" stroke-width="4"/><path d="M160 30 v10 M154 36 h12" stroke="#fff" stroke-width="3" opacity=".8"/></svg>`;
+
+function top(back,title){return `<div class="top">${back?`<button class="ib" id="back" aria-label="חזרה">→</button>`:''}<div class="who">${S.cur?`<span style="font-size:26px">${P().av}</span>${esc(S.cur)}`:''}${title?` · ${title}`:''}</div>${S.cur?`<span class="pill">⭐ ${stars()}</span>`:''}</div>`}
+function bindBack(fn){const b=document.getElementById('back');if(b)b.onclick=()=>{sTap();fn()}}
+function go(fn){stopSay();scrollTo(0,0);fn()}
+
+// HOME
+function home(){
+ let av=AV[0];const names=Object.keys(S.players);
+ app.innerHTML=`<div class="hero"><h1>חוקי מרפי לילדים<span>ספר כישורי חיים – משחק ולומד</span></h1>${OWL}</div>
+ <div class="bubble">שלום! אני <b>פרופסור מרפי</b> 🦉. החוק שלי אומר: <b>"כל מה שיכול להשתבש – ישתבש"</b>. אבל יש לי סוד: מה שחשוב באמת הוא <b>מה אתם עושים אחר כך</b>. בואו נגלה! ${spk('שלום! אני פרופסור מרפי. החוק שלי אומר: כל מה שיכול להשתבש, ישתבש. אבל יש לי סוד: מה שחשוב באמת הוא מה אתם עושים אחר כך. בואו נגלה!')}</div>
+ ${names.length?`<div class="lbl center">ממשיכים מאיפה שעצרנו:</div><div class="players">${names.map(n=>`<button data-n="${esc(n)}">${S.players[n].av} ${esc(n)}</button>`).join('')}</div><div class="lbl center">או שחקן חדש:</div>`:'<div class="lbl">איך קוראים לך?</div>'}
+ <input type="text" id="nm" maxlength="14" placeholder="כתבו את השם כאן" autocomplete="off">
+ <div class="lbl">בחרו דמות:</div><div class="avs">${AV.map((a,i)=>`<button data-a="${a}" class="${i?'':'on'}" aria-label="דמות ${i+1}">${a}</button>`).join('')}</div>
+ <div class="center"><button class="btn" id="start">יאללה, מתחילים! 🚀</button></div>`;
+ app.querySelectorAll('.avs button').forEach(b=>b.onclick=()=>{sTap();av=b.dataset.a;app.querySelectorAll('.avs button').forEach(x=>x.classList.toggle('on',x===b))});
+ app.querySelectorAll('.players button').forEach(b=>b.onclick=()=>{sTap();S.cur=b.dataset.n;save();go(map)});
+ document.getElementById('start').onclick=()=>{const n=document.getElementById('nm').value.trim();if(!n){toast('קודם כותבים שם 🙂');document.getElementById('nm').focus();return}
+  sGood();if(!S.players[n])S.players[n]={av,done:{},own:''};else S.players[n].av=av;S.cur=n;save();go(map)};
+}
+
+// MAP
+function map(){
+ const nextI=L.findIndex((l,i)=>!P().done[i]);
+ app.innerHTML=top(true)+`<div class="bubble" style="margin-top:14px">${doneCount()===0?`היי ${esc(S.cur)}! לפניכם 5 פרקים ו-20 חוקי מרפי. בכל חוק תבחרו מה לעשות – ותאספו קלף של כישור חיים.`:doneCount()<20?`כל הכבוד! אספתם ${doneCount()} מתוך 20 קלפים. ממשיכים?`:`אספתם את כל 20 הקלפים! 🏆 התעודה שלכם מחכה.`}</div>
+ ${CH.map((c,ci)=>`<div class="chap box"><h2><i style="background:${c.c}">${c.ic}</i>פרק ${ci+1}: ${c.n}</h2><div class="sub">${c.d}${chDone(ci)?' · ✅ הושלם':''}</div><div class="laws">${L.map((l,i)=>l.ch!==ci?'':`<button class="lb ${i===nextI?'next':''}" data-i="${i}" style="${P().done[i]?`background:${c.c};color:#1e2554`:''}"><b>${P().done[i]?l.si:'❔'}</b>חוק ${i+1}<small>${P().done[i]?'⭐'.repeat(P().done[i]):''}</small></button>`).join('')}</div></div>`).join('')}
+ <div class="menu"><button class="btn alt" id="alb">🃏 האלבום שלי</button><button class="btn alt" id="cer">📜 התעודה</button></div>
+ <div class="center" style="margin-top:12px"><button class="btn alt" id="sw" style="font-size:15px;min-height:44px">👥 החלפת שחקן</button></div>
+ <div class="credit">נוצר באהבה בשביל המשפחה ❤️</div>`;
+ bindBack(()=>go(home));
+ app.querySelectorAll('.lb').forEach(b=>b.onclick=()=>{sTap();go(()=>play(+b.dataset.i))});
+ document.getElementById('alb').onclick=()=>{sTap();go(album)};
+ document.getElementById('cer').onclick=()=>{sTap();go(cert)};
+ document.getElementById('sw').onclick=()=>{sTap();S.cur=null;save();go(home)};
+}
+
+// PLAY
+function play(i){
+ const l=L[i],c=CH[l.ch];
+ app.innerHTML=top(true,`פרק ${l.ch+1}`)+`<div class="stage box"><span class="chip" style="background:${c.c}">${c.ic} ${c.n}</span>
+  <h2 class="lawno">חוק מרפי מס׳ ${i+1}</h2><div class="scene" aria-hidden="true">${l.sc}</div><div class="lawtxt">${l.law} ${spk('חוק מרפי מספר '+(i+1)+'. '+l.law)}</div>
+  <div id="q"><button class="btn" id="what" style="margin-top:10px">אוי לא! מה קרה? 😱</button></div></div>`;
+ bindBack(()=>go(map));
+ document.getElementById('what').onclick=()=>{sTap();choose(i)};
+}
+function choose(i){
+ const l=L[i];let tries=0;
+ const order=l.o.map((o,k)=>k).sort(()=>Math.random()-.5);
+ const q=document.getElementById('q');
+ q.innerHTML=`<div class="sit">${l.sit} ${spk(l.sit)}</div><div class="lbl" style="text-align:start">מה הכי חכם לעשות? ${spk('מה הכי חכם לעשות? '+order.map((k,n)=>'תשובה '+(n+1)+': '+l.o[k][0]).join('. '))}</div>
+  <div class="opts">${order.map((k,n)=>`<div class="opt" role="button" tabindex="0" data-k="${k}"><b>${n+1}</b><span>${l.o[k][0]}</span>${spk('תשובה '+(n+1)+': '+l.o[k][0])}</div>`).join('')}</div><div id="fb"></div>`;
+ document.activeElement&&document.activeElement.blur();
+ q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('dis'))return;stopSay();b.blur();const o=l.o[+b.dataset.k];tries++;
+  q.querySelectorAll('.opt').forEach(x=>x.style.pointerEvents='none');
+  b.classList.add(o[1]);
+  const H={trap:'🙈 אופס! זו מלכודת של מרפי',meh:'🤔 זה לא נורא… אבל יש דרך טובה יותר',smart:'🎉 בדיוק! ניצחתם את מרפי'};
+  const fb=document.getElementById('fb');
+  fb.innerHTML=`<div class="fb ${o[1]}"><h3>${H[o[1]]} ${spk(H[o[1]]+'. '+o[2])}</h3><div>${o[2]}</div><div class="row">${o[1]===G?`<button class="btn go" id="nx">לקלף שלי 🃏</button>`:`<button class="btn" id="re">ננסה תשובה אחרת ↺</button>`}</div></div>`;
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(o[1]===G){sGood();confetti(80);const st=Math.max(1,4-tries);document.getElementById('nx').onclick=()=>{sTap();lesson(i,st)}}
+  else{o[1]===T?sBad():sMeh();document.getElementById('re').onclick=()=>{sTap();stopSay();fb.innerHTML='';b.classList.add('dis');q.querySelectorAll('.opt').forEach(x=>{if(!x.classList.contains('dis'))x.style.pointerEvents=''})}}
+ });
+}
+function cardHTML(i,st){
+ const l=L[i],c=CH[l.ch];
+ return `<div class="card box"><div class="head" style="background:${c.c}"><div class="ic">${l.si}</div><div style="font-weight:700">קלף כישור חיים · חוק ${i+1}</div><h2>${l.sk} ${spk('קלף כישור חיים: '+l.sk)}</h2>${st?`<div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>`:''}</div>
+ <div class="body"><div class="sec"><h3>📜 חוק מרפי ${spk('חוק מרפי: '+l.law)}</h3>${l.law}</div><div class="sec"><h3>🛠️ הטריק ${spk('הטריק: '+l.tr)}</h3>${l.tr}</div><div class="moral">💡 מוסר השכל: ${l.mo} ${spk('מוסר השכל: '+l.mo)}</div><div class="sec joke"><h3 style="font-style:normal">😂 משפט מחץ למרפי ${spk('משפט מחץ למרפי: '+l.jk)}</h3>"${l.jk}"</div></div></div>`;
+}
+function lesson(i,st){
+ const l=L[i],prev=P().done[i]||0,first=!prev;P().done[i]=Math.max(prev,st);save();
+ const fin=chDone(l.ch)&&first,nxt=L.findIndex((x,k)=>!P().done[k]);
+ go(()=>{app.innerHTML=top(true,'קלף חדש!')+cardHTML(i,st)+
+  (fin?`<div class="talk" style="margin-top:14px"><b>🎊 סיימתם את פרק "${CH[l.ch].n}"!</b><br>🗣️ שאלה לשיחה עם ההורים: ${CH[l.ch].q} ${spk('סיימתם את הפרק! שאלה לשיחה עם ההורים: '+CH[l.ch].q)}</div>`:'')+
+  `<div class="nav">${nxt>=0?`<button class="btn" id="nx">לחוק הבא ←</button>`:`<button class="btn" id="ce">לתעודה שלי 📜</button>`}<button class="btn alt" id="mp">למפה 🗺️</button></div>`;
+  bindBack(()=>go(map));
+  if(st===3)confetti(140);if(fin)setTimeout(()=>confetti(200),500);
+  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{sTap();go(()=>play(nxt))};
+  const ce=document.getElementById('ce');if(ce)ce.onclick=()=>{sTap();go(cert)};
+  document.getElementById('mp').onclick=()=>{sTap();go(map)};
+ });
+}
+
+// ALBUM
+function album(){
+ app.innerHTML=top(true,'האלבום')+`<h2 style="font-size:30px;margin:6px 0 4px">🃏 ארגז הכלים שלי</h2><p style="margin:0 0 12px;color:var(--soft)">כל קלף הוא כלי שאפשר להשתמש בו כשמרפי מגיע. לחצו על קלף כדי לקרוא שוב.</p>
+ <div class="album">${L.map((l,i)=>P().done[i]?`<button class="ac" data-i="${i}" style="background:${CH[l.ch].c}"><b>${l.si}</b>${l.sk}</button>`:`<div class="ac lock">❔</div>`).join('')}</div>
+ <div class="nav"><button class="btn alt" id="mp">למפה 🗺️</button></div>`;
+ bindBack(()=>go(map));document.getElementById('mp').onclick=()=>{sTap();go(map)};
+ app.querySelectorAll('.ac[data-i]').forEach(b=>b.onclick=()=>{sTap();const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div>${cardHTML(+b.dataset.i,P().done[b.dataset.i])}<div class="nav"><button class="btn">סגירה ✖</button></div></div>`;ov.onclick=e=>{if(e.target===ov||e.target.closest('.btn')){stopSay();ov.remove()}};document.body.appendChild(ov)});
+}
+
+// CERT
+function cert(){
+ const n=doneCount();
+ if(n<20){app.innerHTML=top(true,'תעודה')+`<div class="stage box">${OWL}<h2 style="font-size:28px">עוד ${20-n} קלפים לתעודה!</h2><p>התעודה של "אלופי כישורי החיים" מחכה למי שאוסף את כל 20 הקלפים.</p><div style="height:22px;border:3px solid var(--line);border-radius:99px;overflow:hidden;background:var(--bg)"><div style="height:100%;width:${n*5}%;background:var(--good)"></div></div><p style="font-weight:800">${n} / 20</p><button class="btn" id="mp">ממשיכים לשחק 🚀</button></div>`;
+  bindBack(()=>go(map));document.getElementById('mp').onclick=()=>{sTap();go(map)};return}
+ const d=new Date();
+ app.innerHTML=top(true,'תעודה')+`<div class="cert box"><div style="font-size:46px">🏆</div><h1>תעודת אלוף/ת כישורי חיים</h1><p style="margin:8px 0 0">מוענקת בגאווה ל</p><div class="nm">${P().av} ${esc(S.cur)}</div>
+ <p>שניצח/ה את חוק מרפי 20 פעמים, ולמד/ה שכשמשהו משתבש – <b>אני מחליט/ה מה עושים אחר כך</b>.</p><div class="icons">${L.map(l=>l.si).join(' ')}</div><div class="pill" style="display:inline-block">⭐ ${stars()} כוכבים מתוך 60</div>
+ <p style="margin-top:14px;font-weight:700">חתימה: פרופסור מרפי 🦉 · ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}</p></div>
+ <div class="box" style="padding:16px;margin-top:16px"><h2 style="font-size:24px">✍️ חוק מרפי משלי</h2><p style="margin:4px 0 8px;color:var(--soft)">המציאו חוק מרפי מהחיים שלכם – ואת הטריק שינצח אותו!</p>
+ <textarea id="own" rows="3" placeholder="למשל: הכדור תמיד מתגלגל מתחת לרכב… והטריק שלי הוא…">${esc(P().own||'')}</textarea><div class="center" style="margin-top:10px"><button class="btn go" id="sv">שמירה 💾</button></div></div>
+ <div class="nav"><button class="btn alt" id="mp">למפה 🗺️</button></div>`;
+ confetti(220);sGood();
+ bindBack(()=>go(map));document.getElementById('mp').onclick=()=>{sTap();go(map)};
+ document.getElementById('sv').onclick=()=>{P().own=document.getElementById('own').value;save();sGood();toast('נשמר! חוק מעולה 🦉')};
+}
+
+if(S.cur&&S.players[S.cur])map();else home();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
